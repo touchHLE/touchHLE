@@ -91,14 +91,18 @@ impl Font {
             panic!("Couldn't parse bundled font file {path:?}. This probably means the file is corrupt. Try re-downloading it.");
         };
 
-        Font {
-            font,
-            // TODO: Make this a lookup based on the actual font
-            // iPhone OS's interpretation of font size is slightly different,
-            // when substituting Helvetica with our Liberation font.
-            // This scale factor has been eyeball'd, it's not exact.
-            scale_factor: 1.125,
-        }
+        // TODO: Make this a lookup based on the actual font
+        // iPhone OS's interpretation of font size is slightly different,
+        // when substituting Helvetica with our Liberation font.
+        // This scale factor has been eyeball'd, it's not exact.
+        let scale_factor = if filename.contains("CaveatBrush") {
+            // Determined by testing multiple scale values manually
+            1.35
+        } else {
+            1.125
+        };
+
+        Font { font, scale_factor }
     }
 
     pub fn from_vec(bytes: Vec<u8>) -> Font {
@@ -153,6 +157,9 @@ impl Font {
     }
     pub fn sans_bold_ja() -> Font {
         Self::from_resource_file("NotoSansJP-Bold.otf")
+    }
+    pub fn marker_felt() -> Font {
+        Self::from_resource_file("CaveatBrush-Regular.ttf")
     }
 
     pub fn units_per_em(&self) -> u16 {

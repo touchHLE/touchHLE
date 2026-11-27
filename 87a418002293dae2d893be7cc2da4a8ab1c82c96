@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b861dd22_231e21c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1039550
+      },
+      "writtenOn": "2026-11-27T23:55:17Z",
+      "side": 1,
+      "message": "Tested with SUPERFALL version 1.0.3 (com.craneballs.stuntman). Makes the game playable, although not completable.",
+      "revId": "87a418002293dae2d893be7cc2da4a8ab1c82c96",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}

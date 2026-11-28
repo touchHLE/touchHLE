@@ -16,6 +16,23 @@
       "message": "Tested with SUPERFALL version 1.0.3 (com.craneballs.stuntman). Makes the game playable, although not completable.",
       "revId": "87a418002293dae2d893be7cc2da4a8ab1c82c96",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec4f96b_7d7317f9",
+        "filename": "src/frameworks/foundation/ns_number_formatter.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1021820
+      },
+      "writtenOn": "2026-11-28T17:18:51Z",
+      "side": 1,
+      "message": "Iterating like this is very inefficient (O(n)). It also should be completely unnecessary because you are dealing with ASCII digits. You can, and probably should, operate on the string as a byte string. That would allow you to do away with this function.",
+      "revId": "87a418002293dae2d893be7cc2da4a8ab1c82c96",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     }
   ]
 }

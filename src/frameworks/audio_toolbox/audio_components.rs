@@ -127,7 +127,10 @@ fn AudioComponentFindNext(
     let audio_comp_descr = env.mem.read(in_desc);
     assert!(audio_comp_descr.component_type == kAudioUnitType_Output);
     assert!(audio_comp_descr.component_sub_type == kAudioUnitSubType_RemoteIO);
-    assert!(audio_comp_descr.component_manufacturer == kAudioUnitManufacturer_Apple);
+    assert!(
+        audio_comp_descr.component_manufacturer == kAudioUnitManufacturer_Apple
+            || audio_comp_descr.component_manufacturer == 0
+    );
 
     let state = State::get(&mut env.framework_state);
     if state.audio_component.is_null() {

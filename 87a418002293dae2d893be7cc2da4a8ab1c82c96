@@ -33,6 +33,24 @@
       "message": "Iterating like this is very inefficient (O(n)). It also should be completely unnecessary because you are dealing with ASCII digits. You can, and probably should, operate on the string as a byte string. That would allow you to do away with this function.",
       "revId": "87a418002293dae2d893be7cc2da4a8ab1c82c96",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65259e1_06b8fe19",
+        "filename": "src/frameworks/foundation/ns_number_formatter.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1039550
+      },
+      "writtenOn": "2026-11-29T17:38:09Z",
+      "side": 1,
+      "message": "Thanks for taking a look! I reworked the function to operate on it via a byte string and, instead of iterating over every digit, to find the index where the separator should go and place it there. Let me know what you think!",
+      "parentUuid": "3ec4f96b_7d7317f9",
+      "revId": "87a418002293dae2d893be7cc2da4a8ab1c82c96",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     }
   ]
 }

@@ -47,6 +47,7 @@ pub struct AudioComponentInstanceHostObject {
     pub last_render_time: Option<Instant>,
     pub al_source: Option<ALuint>,
     pub is_running_handler: bool,
+    pub frames_rendered: u64,
 }
 impl Default for AudioComponentInstanceHostObject {
     fn default() -> Self {
@@ -76,6 +77,7 @@ impl Default for AudioComponentInstanceHostObject {
             last_render_time: None,
             al_source: None,
             is_running_handler: false,
+            frames_rendered: 0,
         }
     }
 }

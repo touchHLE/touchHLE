@@ -177,3 +177,7 @@ pub const kAudioFormatFlagIsBigEndian: AudioFormatFlags = 1 << 1;
 pub const kAudioFormatFlagIsSignedInteger: AudioFormatFlags = 1 << 2;
 pub const kAudioFormatFlagIsPacked: AudioFormatFlags = 1 << 3;
 pub const kAudioFormatFlagIsAlignedHigh: AudioFormatFlags = 1 << 4;
+
+pub const kLinearPCMFormatFlagsSampleFractionShift: u32 = 7;
+pub const kLinearPCMFormatFlagsSampleFractionMask: u32 =
+    0x3F << kLinearPCMFormatFlagsSampleFractionShift;

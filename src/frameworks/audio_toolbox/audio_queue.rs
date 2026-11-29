@@ -18,7 +18,8 @@ use crate::frameworks::carbon_core::OSStatus;
 use crate::frameworks::core_audio_types::{
     debug_fourcc, fourcc, kAudioFormatAppleIMA4, kAudioFormatFlagIsBigEndian,
     kAudioFormatFlagIsFloat, kAudioFormatFlagIsPacked, kAudioFormatFlagIsSignedInteger,
-    kAudioFormatLinearPCM, AudioStreamBasicDescription, AudioTimeStamp,
+    kAudioFormatLinearPCM, kLinearPCMFormatFlagsSampleFractionMask,
+    kLinearPCMFormatFlagsSampleFractionShift, AudioStreamBasicDescription, AudioTimeStamp,
 };
 use crate::frameworks::core_foundation::cf_run_loop::{
     kCFRunLoopCommonModes, CFRunLoopGetMain, CFRunLoopMode, CFRunLoopRef,
@@ -657,9 +658,17 @@ pub fn decode_buffer(
                     assert!(processed_data.len().is_multiple_of(4));
                     let new_size = (processed_data.len() / 4) * 2; // size from 32-bit to 16-bit
                     let mut new_processed_data = Vec::<u8>::with_capacity(new_size);
+                    let fractional_bits = (format.format_flags
+                        & kLinearPCMFormatFlagsSampleFractionMask)
+                        >> kLinearPCMFormatFlagsSampleFractionShift;
+                    let shift = if fractional_bits == 0 {
+                        16
+                    } else {
+                        fractional_bits.saturating_sub(15)
+                    };
                     for chunk in processed_data.chunks(4) {
                         let val: i32 = i32::from_le_bytes(chunk.try_into().unwrap());
-                        let new_val: i16 = (val >> 16) as i16;
+                        let new_val = (val >> shift).clamp(i16::MIN.into(), i16::MAX.into()) as i16;
                         new_processed_data.extend(new_val.to_le_bytes());
                     }
                     return (

@@ -55,7 +55,7 @@ pub enum FsError {
     AlreadyExist,
     DirectoryNotEmpty,
     DoesNotExist,
-    /// Error occured during host side FS operations.
+    /// Error occurred during host side FS operations.
     IoError(#[allow(dead_code)] std::io::Error),
     InvalidParentDir,
     IsDirectory,

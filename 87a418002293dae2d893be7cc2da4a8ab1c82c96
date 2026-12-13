@@ -51,6 +51,24 @@
       "parentUuid": "3ec4f96b_7d7317f9",
       "revId": "87a418002293dae2d893be7cc2da4a8ab1c82c96",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ee87f2_e080e695",
+        "filename": "src/frameworks/foundation/ns_number_formatter.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1039550
+      },
+      "writtenOn": "2026-12-13T05:52:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b65259e1_06b8fe19",
+      "revId": "87a418002293dae2d893be7cc2da4a8ab1c82c96",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     }
   ]
 }

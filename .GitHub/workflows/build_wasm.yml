@@ -48,3 +48,9 @@ jobs:
           name: touchhle-wasm-core
           path: dist/
           
+      - name: Публикация на GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          

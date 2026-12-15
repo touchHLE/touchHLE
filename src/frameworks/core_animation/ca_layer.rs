@@ -596,6 +596,14 @@ pub const CLASSES: ClassExports = objc_classes! {
     };
 }
 
+- (())setContentsScale:(CGFloat)factor {
+    todo_objc_setter!(this, factor);
+}
+
+- (CGFloat)contentsScale {
+    1.0 // TODO
+}
+
 // TODO: more
 
 @end

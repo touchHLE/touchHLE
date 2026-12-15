@@ -348,6 +348,10 @@ pub const CLASSES: ClassExports = objc_classes! {
     audio_file.estimated_duration()
 }
 
+- (NSInteger)numberOfChannels {
+    2 // TODO
+}
+
 @end
 
 };

@@ -1,0 +1,50 @@
+name: Build touchHLE WebAssembly
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master, main ]
+
+jobs:
+  build-wasm:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Скачивание исходников
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Установка Rust и цели Emscripten
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-emscripten
+
+      - name: Установка Emscripten SDK
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: '3.1.56'
+
+      - name: Установка системных зависимостей
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build pkg-config
+
+      - name: Сборка в WebAssembly
+        env:
+          RUSTFLAGS: "-C link-arg=-sUSE_SDL=2 -C link-arg=-sUSE_WEBGL2=1 -C link-arg=-sFULL_ES2=1 -C link-arg=-sALLOW_MEMORY_GROWTH=1 -C link-arg=-sEXPORTED_RUNTIME_METHODS=['FS','callMain']"
+        run: |
+          cargo build --release --target wasm32-unknown-emscripten --no-default-features
+
+      - name: Подготовка файлов ядра
+        run: |
+          mkdir -p dist
+          cp target/wasm32-unknown-emscripten/release/touchHLE.js dist/touchhle_wasm.js
+          cp target/wasm32-unknown-emscripten/release/touchHLE.wasm dist/touchhle_wasm.wasm
+
+      - name: Выгрузка артефактов сборки
+        uses: actions/upload-artifact@v4
+        with:
+          name: touchhle-wasm-core
+          path: dist/
+          

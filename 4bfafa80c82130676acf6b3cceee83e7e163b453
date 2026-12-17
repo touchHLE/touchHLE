@@ -51,6 +51,23 @@
       "parentUuid": "9195436d_c84f14c5",
       "revId": "4bfafa80c82130676acf6b3cceee83e7e163b453",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a9bbed0_a1abc897",
+        "filename": "src/font.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1021820
+      },
+      "writtenOn": "2026-12-17T02:18:47Z",
+      "side": 1,
+      "message": "It\u0027s a bit awkward having the comment for one font\u0027s scale factor be on the `if`, and the other be in the struct (see below, above line 107). Can you move the existing comments up here to the `else` branch? Sorry for the inconvenience.",
+      "revId": "4bfafa80c82130676acf6b3cceee83e7e163b453",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     }
   ]
 }

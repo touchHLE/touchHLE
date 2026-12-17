@@ -16,6 +16,23 @@
       "message": "Thanks for taking a look! Addressed comments!",
       "revId": "0eb674000e9d821e0b86c7f4d7f6847487fc86b3",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c73801e_412435cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1021820
+      },
+      "writtenOn": "2026-12-17T02:24:32Z",
+      "side": 1,
+      "message": "Hmm… formatting code is notoriously difficult, can you at least add a few tests? I leave it up to you whether you write them in Objective-C or in Rust, we have both kinds in the codebase.",
+      "revId": "0eb674000e9d821e0b86c7f4d7f6847487fc86b3",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     }
   ]
 }

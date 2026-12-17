@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd38554c_09f839c9",
+        "filename": "src/gles/gles1_on_gl2.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 2160,
+      "author": {
+        "id": 1021820
+      },
+      "writtenOn": "2026-12-17T02:13:02Z",
+      "side": 1,
+      "message": "I don\u0027t think ARB_invalidate_framebuffer (OpenGL) is as widely supported as EXT_discard_framebuffer (OpenGL ES). In particular, I don\u0027t think macOS\u0027s OpenGL drivers support it, for example. Can we check if the extension is available and return early (without erroring) if not? Framebuffer invalidation is something that\u0027s fine to skip because it\u0027s basically just a hint to the driver.",
+      "revId": "54e25af23ab3962fe4057c49200c4ed922975970",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}

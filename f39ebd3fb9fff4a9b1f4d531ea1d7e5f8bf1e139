@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd920e4_97b5ac6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1021820
+      },
+      "writtenOn": "2026-12-17T02:15:39Z",
+      "side": 1,
+      "message": "The number of channels is known, we shouldn\u0027t return a false value.",
+      "revId": "f39ebd3fb9fff4a9b1f4d531ea1d7e5f8bf1e139",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}

@@ -86,6 +86,24 @@
       "parentUuid": "9a9bbed0_a1abc897",
       "revId": "4bfafa80c82130676acf6b3cceee83e7e163b453",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d8ace55_c3dc0509",
+        "filename": "src/font.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1039550
+      },
+      "writtenOn": "2026-12-17T19:22:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d739744d_88bf94f3",
+      "revId": "4bfafa80c82130676acf6b3cceee83e7e163b453",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     }
   ]
 }

@@ -33,6 +33,24 @@
       "message": "Hmm… formatting code is notoriously difficult, can you at least add a few tests? I leave it up to you whether you write them in Objective-C or in Rust, we have both kinds in the codebase.",
       "revId": "0eb674000e9d821e0b86c7f4d7f6847487fc86b3",
       "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620322ae_77ae1932",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1039550
+      },
+      "writtenOn": "2026-12-17T05:22:49Z",
+      "side": 1,
+      "message": "Updated! I went with Rust since, admittedly, I\u0027m not very knowledgeable on Objective-C. I added some core tests for the separator and for the decimal logic. Superfall is displaying the numbers correctly and the tests pass, so it should be okay for now (unless we find an edge case in another app). Let me know what you think!",
+      "parentUuid": "5c73801e_412435cf",
+      "revId": "0eb674000e9d821e0b86c7f4d7f6847487fc86b3",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
     }
   ]
 }

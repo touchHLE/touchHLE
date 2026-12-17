@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f386ce9_b5b5745c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1021820
+      },
+      "writtenOn": "2026-12-17T02:14:52Z",
+      "side": 1,
+      "message": "Typo",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "61abebab967fa5fde791e17d3ca2861c82b5be20",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee90abc3_60adb8d4",
+        "filename": "src/frameworks/core_animation/ca_layer.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1021820
+      },
+      "writtenOn": "2026-12-17T02:14:52Z",
+      "side": 1,
+      "message": "If you look at other getters and setters, we put the getter first and don\u0027t leave a blank line between them. Otherwise, this looks good.",
+      "revId": "61abebab967fa5fde791e17d3ca2861c82b5be20",
+      "serverId": "d5d70762-12d0-45a1-890d-524b12d3f735"
+    }
+  ]
+}

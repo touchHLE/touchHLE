@@ -34,25 +34,11 @@ jobs:
         run: git submodule update --init
       - name: Install Boost
         run: brew install boost
-      - name: Try to get cached copy of cmake
-        id: cache-cmake
-        uses: actions/cache@v3
-        with:
-          path: vendor/cmake
-          key: cmake_3_31_6_macos
-      - if: ${{ steps.cache-cmake.outputs.cache-hit != 'true' }}
-        name: Download Cmake
-        run: curl -L -O "https://github.com/Kitware/CMake/releases/download/v3.31.6/cmake-3.31.6-macos-universal.tar.gz"
-      - if: ${{ steps.cache-cmake.outputs.cache-hit != 'true' }}
-        name: Extract Cmake
-        run: tar xzvf "cmake-3.31.6-macos-universal.tar.gz" -C vendor && mv "vendor/cmake-3.31.6-macos-universal/CMake.app/Contents/" vendor/cmake && rm -rf vendor/cmake-3.31.6-macos-universal
       # This is the earliest point at which we can do linting: clippy will end up
       # building dynarmic, which needs Boost, but we don't need LLVM until
       # building tests.
       - name: Lint
         run: dev-scripts/lint.sh
-        env:
-          CMAKE: ${{ github.workspace }}/vendor/cmake/bin/cmake
       - name: Try to get cached copy of LLVM
         id: cache-llvm
         uses: actions/cache@v3
@@ -71,15 +57,11 @@ jobs:
         run: rustup target add x86_64-apple-darwin
       - name: Test
         run: cargo test --target x86_64-apple-darwin
-        env:
-          CMAKE: ${{ github.workspace }}/vendor/cmake/bin/cmake
       # This step ensures that our non-iOS-specific tests are passing on macOS itself!
       - name: Sanity check tests
         run: cc tests/TestApp_source/cli_tests.m tests/TestApp_source/CGAffineTransform.c tests/TestApp_source/SyncTester.m tests/TestApp_source/RespondsToSelector.m tests/TestApp_source/AutoReleasePoolTest.m tests/TestApp_source/Initialize.m -framework CoreFoundation -framework Foundation -framework CoreGraphics -DDEFINE_ME_WHEN_BUILDING_ON_MACOS -DTestApp_cli_tests_main=main -ObjC && ./a.out
       - name: Build
         run: cargo build --target x86_64-apple-darwin --release
-        env:
-          CMAKE: ${{ github.workspace }}/vendor/cmake/bin/cmake
       - name: Create .app bundle
         run: cd dev-scripts && ./make-macos-bundle.sh ../target/x86_64-apple-darwin/release/touchHLE "`cargo run --package touchHLE_version`" "`cargo run --package touchHLE_version -- --branding`" && mkdir touchHLE-dmg-src && mv *.app touchHLE-dmg-src/ && hdiutil create -volname touchHLE -srcfolder touchHLE-dmg-src touchHLE.dmg && mv touchHLE.dmg ..
       - uses: actions/upload-artifact@v4
@@ -122,18 +104,6 @@ jobs:
     - if: ${{ steps.cache-boost.outputs.cache-hit != 'true' }}
       name: Extract Boost
       run: 7z -ovendor x boost_1_81_0.7z && mv vendor/boost_1_81_0 vendor/boost
-    - name: Try to get cached copy of cmake
-      id: cache-cmake
-      uses: actions/cache@v3
-      with:
-        path: vendor/cmake
-        key: cmake_3_31_6_linux
-    - if: ${{ steps.cache-cmake.outputs.cache-hit != 'true' }}
-      name: Download Cmake
-      run: curl -L -O "https://github.com/Kitware/CMake/releases/download/v3.31.6/cmake-3.31.6-linux-x86_64.tar.gz"
-    - if: ${{ steps.cache-cmake.outputs.cache-hit != 'true' }}
-      name: Extract Cmake
-      run: tar xzvf "cmake-3.31.6-linux-x86_64.tar.gz" -C vendor && mv vendor/cmake-3.31.6-linux-x86_64 vendor/cmake
     - name: Install AArch64 Android Rust toolchain
       run: rustup target add aarch64-linux-android
     - name: Install cargo-ndk
@@ -176,14 +146,12 @@ jobs:
         ANDROID_NDK_ROOT: '/usr/local/lib/android/sdk/ndk/25.2.9519653'
         ANDROID_NDK: '/usr/local/lib/android/sdk/ndk/25.2.9519653'
         ANDROID_NDK_HOME: '/usr/local/lib/android/sdk/ndk/25.2.9519653'
-        CMAKE: ${{ github.workspace }}/vendor/cmake/bin/cmake
     # Don't attempt to run tests (can't run on Android).
     - name: Build for Android
       run: cd android && ../gradle/gradle-8.11.1/bin/gradle assembleRelease && mv app/build/outputs/apk/release/app-release.apk ../touchHLE.apk
       env:
         # The version should match the ndkVersion defined in `android\app\build.gradle`
         ANDROID_NDK_ROOT: '/usr/local/lib/android/sdk/ndk/25.2.9519653'
-        CMAKE: ${{ github.workspace }}/vendor/cmake/bin/cmake
     - uses: actions/upload-artifact@v4
       with:
         name: touchHLE_Android_AArch64
@@ -222,26 +190,12 @@ jobs:
     - if: ${{ steps.cache-boost.outputs.cache-hit != 'true' }}
       name: Extract Boost
       run: 7z -ovendor x boost_1_81_0.7z && ren vendor\boost_1_81_0 boost
-    - name: Try to get cached copy of cmake
-      id: cache-cmake
-      uses: actions/cache@v3
-      with:
-        path: vendor/cmake
-        key: cmake_3_31_6_windows
-    - if: ${{ steps.cache-cmake.outputs.cache-hit != 'true' }}
-      name: Download Cmake
-      run: curl -L -O "https://github.com/Kitware/CMake/releases/download/v3.31.6/cmake-3.31.6-windows-x86_64.zip"
-    - if: ${{ steps.cache-cmake.outputs.cache-hit != 'true' }}
-      name: Extract Cmake
-      run: 7z -ovendor x "cmake-3.31.6-windows-x86_64.zip" && ren vendor\cmake-3.31.6-windows-x86_64 cmake
     # This is the earliest point at which we can do linting: clippy will end up
     # building dynarmic, which needs Boost, but we don't need LLVM until
     # building tests.
     - name: Lint
       shell: bash # no command output without this
       run: dev-scripts/lint.sh
-      env:
-        CMAKE: ${{ github.workspace }}\vendor\cmake\bin\cmake
     - name: Try to get cached copy of LLVM
       id: cache-llvm
       uses: actions/cache@v3
@@ -259,12 +213,8 @@ jobs:
       run: cd ${{ github.workspace }}/tests && curl -L --output ${{ runner.temp }}\sdk.tar.gz https://github.com/touchHLE/common-3.0-sdk/releases/latest/download/common-3.0.sdk-windows-x86_64.tar.gz && tar xzvf ${{ runner.temp }}\sdk.tar.gz
     - name: Test
       run: cargo test
-      env:
-        CMAKE: ${{ github.workspace }}\vendor\cmake\bin\cmake
     - name: Build
       run: cargo build --release
-      env:
-        CMAKE: ${{ github.workspace }}\vendor\cmake\bin\cmake
     - name: Create bundle
       shell: bash
       run: cd dev-scripts && ./make-windows-bundle.sh ../target/release/touchHLE.exe && mv touchHLE_windows_bundle/ ..

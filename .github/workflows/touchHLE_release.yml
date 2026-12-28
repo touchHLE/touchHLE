@@ -133,7 +133,10 @@ jobs:
       run: curl -L -o android-ndk-r25c-linux.zip "https://dl.google.com/android/repository/android-ndk-r25c-linux.zip"
     - if: ${{ steps.cache-android-ndk.outputs.cache-hit != 'true' }}
       name: Extract Android NDK
-      run: 7z -oandroid-ndk -snld x android-ndk-r25c-linux.zip
+    # -snld20 means "allow unsafe symlinks" (the 20 is like 2.0??? the old one
+    # doesn't work.). The way e.g. ld links to ld.lld which then links to
+    # something else seems to trigger the "Dangerous link" error.
+      run: 7z -oandroid-ndk -snld20 x android-ndk-r25c-linux.zip
     - name: Link Android NDK
       run: ln -s $PWD'/android-ndk/android-ndk-r25c' $ANDROID_SDK_ROOT'/ndk/25.2.9519653'
     # Why isn't there a command for this?

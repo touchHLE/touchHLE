@@ -1007,12 +1007,9 @@ name = "touchHLE"
 version = "0.3.0"
 dependencies = [
  "cargo-license",
- "cc",
- "cmake",
  "corosensei",
  "digest",
  "encoding_rs",
- "gl_generator",
  "hound",
  "libc",
  "mach_object",

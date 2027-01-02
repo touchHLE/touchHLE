@@ -242,7 +242,7 @@ pub fn pthread_cond_broadcast(env: &mut Environment, cond: MutPtr<pthread_cond_t
         .condition_variables
         .get_mut(&cond)
         .unwrap();
-    host_object.waking.extend(host_object.waiting.drain(..));
+    host_object.waking.append(&mut host_object.waiting);
     0 // success
 }
 

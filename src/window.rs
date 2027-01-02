@@ -58,9 +58,9 @@ impl TryFrom<u64> for DeviceFamily {
         }
     }
 }
-impl TryFrom<&str> for DeviceFamily {
-    type Error = ();
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+impl std::str::FromStr for DeviceFamily {
+    type Err = ();
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         match value {
             "iphone" => Ok(DeviceFamily::iPhone),
             "ipad" => Ok(DeviceFamily::iPad),

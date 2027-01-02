@@ -646,6 +646,7 @@ impl Environment {
                     panic!("Main function exited unexpectedly!");
                 })
             }));
+            #[allow(irrefutable_let_patterns)] // wow, the compiler catches this
             if let Err(e) = res {
                 let panic_cell = env.panic_cell.clone();
                 panic_cell.set(Some(env));

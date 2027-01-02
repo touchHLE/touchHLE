@@ -123,8 +123,7 @@ impl Options {
         } else if arg == "--landscape-right" {
             self.initial_orientation = DeviceOrientation::LandscapeRight;
         } else if let Some(value) = arg.strip_prefix("--device-family=") {
-            let parsed =
-                DeviceFamily::try_from(value).map_err(|_| "Invalid device family".to_string())?;
+            let parsed: DeviceFamily = value.parse().map_err(|_| "Invalid device family".to_string())?;
             self.device_family = Some(parsed);
         } else if let Some(value) = arg.strip_prefix("--scale-hack=") {
             self.scale_hack = value

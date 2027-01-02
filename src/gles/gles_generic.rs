@@ -440,4 +440,10 @@ pub trait GLES {
     unsafe fn GetBufferParameteriv(&mut self, target: GLenum, pname: GLenum, params: *mut GLint);
     unsafe fn MapBufferOES(&mut self, target: GLenum, access: GLenum) -> *mut GLvoid;
     unsafe fn UnmapBufferOES(&mut self, target: GLenum) -> GLboolean;
+    unsafe fn DiscardFramebufferEXT(
+        &mut self,
+        target: GLenum,
+        numAttachments: GLsizei,
+        attachments: *const GLenum,
+    );
 }

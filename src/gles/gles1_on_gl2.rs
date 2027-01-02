@@ -2151,4 +2151,12 @@ impl GLES for GLES1OnGL2<'_> {
     unsafe fn UnmapBufferOES(&mut self, target: GLenum) -> GLboolean {
         gl21::UnmapBuffer(target)
     }
+    unsafe fn DiscardFramebufferEXT(
+        &mut self,
+        target: GLenum,
+        numAttachments: GLsizei,
+        attachments: *const GLenum,
+    ) {
+        gl21::InvalidateFramebuffer(target, numAttachments, attachments);
+    }
 }

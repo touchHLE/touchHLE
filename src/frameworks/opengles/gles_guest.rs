@@ -1442,6 +1442,20 @@ fn glUnmapBufferOES(env: &mut Environment, target: GLenum) -> GLboolean {
     with_ctx_and_mem(env, |gles, _mem| unsafe { gles.UnmapBufferOES(target) })
 }
 
+// EXT_discard_framebuffer
+fn glDiscardFramebufferEXT(
+    env: &mut Environment,
+    target: GLenum,
+    numAttachments: GLsizei,
+    attachments: ConstPtr<GLenum>,
+) {
+    with_ctx_and_mem(env, |gles, mem| {
+        let n_usize: GuestUSize = numAttachments.try_into().unwrap();
+        let attachments = mem.ptr_at(attachments, n_usize);
+        unsafe { gles.DiscardFramebufferEXT(target, numAttachments, attachments) }
+    })
+}
+
 /// If fog is enabled, check if the values for start and end distances
 /// are equal. Apple platforms (even modern Mac OS) seem to handle that
 /// gracefully, however, both Windows and Android have issues in those cases.
@@ -1634,6 +1648,8 @@ pub const FUNCTIONS: FunctionExports = &[
     export_c_func!(glGetBufferParameteriv(_, _, _)),
     export_c_func!(glMapBufferOES(_, _)),
     export_c_func!(glUnmapBufferOES(_)),
+    // EXT_discard_framebuffer
+    export_c_func!(glDiscardFramebufferEXT(_, _, _)),
 ];
 
 fn _get_currently_bound_buffer_object_name(env: &mut Environment, target: GLenum) -> GLuint {

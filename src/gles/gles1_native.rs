@@ -836,4 +836,12 @@ impl GLES for GLES1Native<'_> {
     unsafe fn UnmapBufferOES(&mut self, target: GLenum) -> GLboolean {
         gles11::UnmapBufferOES(target)
     }
+    unsafe fn DiscardFramebufferEXT(
+        &mut self,
+        target: GLenum,
+        numAttachments: GLsizei,
+        attachments: *const GLenum,
+    ) {
+        gles11::DiscardFramebufferEXT(target, numAttachments, attachments);
+    }
 }
